@@ -74,14 +74,48 @@ body.light-mode .mobile-menu{background:rgba(248,247,244,.98)}
 .mobile-menu.active a:nth-child(9){transition-delay:.4s}
 @media(min-width:1024px){.mobile-menu{display:none}}
 
-/* CARRUSEL INFINITO AUTOMÁTICO */
-.carousel-wrapper{position:relative;overflow:hidden}
-.carousel-track-infinite{display:flex;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.carousel-slide-auto{min-width:100%;flex-shrink:0;padding:0 10px}
-@media(min-width:768px){.carousel-slide-auto{min-width:50%}}
-@media(min-width:1024px){.carousel-slide-auto{min-width:33.333%}}
+/* COVERFLOW PREMIUM */
+.coverflow-container{position:relative;perspective:1200px;overflow:hidden;padding:40px 0}
+.coverflow-track{display:flex;align-items:center;justify-content:center;position:relative;height:520px}
+.coverflow-slide{position:absolute;width:320px;height:440px;transition:all .8s cubic-bezier(.16,1,.3,1);cursor:pointer;flex-shrink:0}
+.coverflow-slide img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.5);transition:all .8s}
+.coverflow-slide::after{content:"";position:absolute;bottom:-30px;left:10%;right:10%;height:30px;background:linear-gradient(to bottom,rgba(255,255,255,.08),transparent);filter:blur(8px);border-radius:50%;pointer-events:none}
+.coverflow-slide.active{transform:translateX(0) scale(1.15) rotateY(0deg);z-index:10}
+.coverflow-slide.prev-1{transform:translateX(-280px) scale(.85) rotateY(25deg);z-index:5;filter:brightness(.6) blur(1px)}
+.coverflow-slide.next-1{transform:translateX(280px) scale(.85) rotateY(-25deg);z-index:5;filter:brightness(.6) blur(1px)}
+.coverflow-slide.prev-2{transform:translateX(-520px) scale(.7) rotateY(35deg);z-index:3;filter:brightness(.3) blur(2px)}
+.coverflow-slide.next-2{transform:translateX(520px) scale(.7) rotateY(-35deg);z-index:3;filter:brightness(.3) blur(2px)}
+.coverflow-slide.hidden-slide{transform:translateX(0) scale(.5);opacity:0;pointer-events:none}
+.coverflow-slide:hover img{box-shadow:0 40px 80px rgba(181,138,36,.4)}
+@media(max-width:768px){
+ .coverflow-track{height:420px}
+ .coverflow-slide{width:260px;height:360px}
+ .coverflow-slide.prev-1{transform:translateX(-180px) scale(.8) rotateY(20deg)}
+ .coverflow-slide.next-1{transform:translateX(180px) scale(.8) rotateY(-20deg)}
+ .coverflow-slide.prev-2{transform:translateX(-340px) scale(.65) rotateY(30deg)}
+ .coverflow-slide.next-2{transform:translateX(340px) scale(.65) rotateY(-30deg)}
+}
 
-/* MARQUEE ANIMADO */
+.coverflow-dots{display:flex;justify-content:center;gap:8px;margin-top:30px}
+.coverflow-dot{width:40px;height:3px;background:rgba(255,255,255,.15);border-radius:2px;cursor:pointer;transition:all .4s}
+.coverflow-dot.active{background:#B58A24;width:60px}
+body.light-mode .coverflow-dot{background:rgba(10,10,10,.15)}
+
+.coverflow-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;z-index:20;border:1px solid rgba(181,138,36,.3);background:rgba(10,10,10,.6);backdrop-filter:blur(10px)}
+body.light-mode .coverflow-nav{background:rgba(248,247,244,.8)}
+.coverflow-nav:hover{background:rgba(181,138,36,.2);border-color:#B58A24;transform:translateY(-50%) scale(1.1)}
+.coverflow-nav svg{width:20px;height:20px;color:#B58A24}
+.coverflow-prev{left:20px}
+.coverflow-next{right:20px}
+@media(max-width:768px){.coverflow-nav{width:44px;height:44px}.coverflow-prev{left:10px}.coverflow-next{right:10px}}
+
+.case-badge{position:absolute;top:20px;left:20px;background:rgba(10,10,10,.8);backdrop-filter:blur(10px);border:1px solid rgba(181,138,36,.4);border-radius:20px;padding:6px 14px;font-size:11px;letter-spacing:2px;color:#B58A24;font-family:"Space Grotesk",sans-serif;z-index:5}
+body.light-mode .case-badge{background:rgba(248,247,244,.9)}
+
+.coverflow-slide.active::before{content:"";position:absolute;inset:-2px;border-radius:18px;background:linear-gradient(135deg,#B58A24,#D9BD57,#B58A24);z-index:-1;opacity:.6;animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.4}50%{opacity:.8}}
+
+/* MARQUEE */
 .marquee-track{display:flex;animation:marqueeScroll 25s linear infinite}
 @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
@@ -92,7 +126,7 @@ body.light-mode .mobile-menu{background:rgba(248,247,244,.98)}
 @keyframes waPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.4);opacity:0}}
 .wa-btn:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.5)}
 .wa-tooltip{background:rgba(10,10,10,.95);border:1px solid rgba(181,138,36,.3);color:white;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:500;white-space:nowrap;opacity:0;transform:translateX(10px);transition:all .3s;backdrop-filter:blur(10px)}
-body.light-mode .wa-tooltip{background:rgba(248,247,244,.95);border-color:rgba(181,138,36,.3);color:#0A0A0A}
+body.light-mode .wa-tooltip{background:rgba(248,247,244,.95);color:#0A0A0A}
 .wa-float:hover .wa-tooltip{opacity:1;transform:translateX(0)}
 @media(min-width:1024px){.wa-float{bottom:30px}}
 @media(max-width:768px){.wa-float{bottom:90px;right:16px}.wa-btn{width:52px;height:52px}.wa-tooltip{display:none}}
@@ -103,23 +137,22 @@ body.light-mode .wa-tooltip{background:rgba(248,247,244,.95);border-color:rgba(1
 .lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px;transform:scale(.85);transition:transform .4s}
 .lightbox.active img{transform:scale(1)}
 .lightbox-close{position:absolute;top:20px;right:20px;width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;cursor:pointer;transition:all .3s}
-.lightbox-close:hover{background:rgba(181,138,36,.3);border-color:rgba(181,138,36,.5);transform:rotate(90deg)}
+.lightbox-close:hover{background:rgba(181,138,36,.3);transform:rotate(90deg)}
 .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;transition:all .3s}
-.lightbox-nav:hover{background:rgba(181,138,36,.3);border-color:rgba(181,138,36,.5)}
-.lightbox-prev{left:20px}
-.lightbox-next{right:20px}
+.lightbox-nav:hover{background:rgba(181,138,36,.3)}
+.lightbox-prev{left:20px}.lightbox-next{right:20px}
 .lightbox-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-size:13px;letter-spacing:3px;font-family:"Space Grotesk",sans-serif}
 
 /* MODAL */
 .modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
 .modal-overlay.active{opacity:1;visibility:visible}
 .modal-content{background:#141414;border:1px solid rgba(181,138,36,.3);border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.9);transition:transform .3s}
-body.light-mode .modal-content{background:#FFFFFF;border-color:rgba(181,138,36,.3)}
+body.light-mode .modal-content{background:#FFFFFF}
 .modal-overlay.active .modal-content{transform:scale(1)}
 
 /* CARRITO */
 .cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:420px;z-index:100;background:#0A0A0A;border-left:1px solid rgba(181,138,36,.2);transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto}
-body.light-mode .cart-drawer{background:#F8F7F4;border-color:rgba(181,138,36,.2)}
+body.light-mode .cart-drawer{background:#F8F7F4}
 .cart-drawer.active{transform:translateX(0)}
 .cart-overlay{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:all .3s}
 .cart-overlay.active{opacity:1;visibility:visible}
@@ -127,7 +160,7 @@ body.light-mode .cart-drawer{background:#F8F7F4;border-color:rgba(181,138,36,.2)
 body.light-mode .cart-item{background:rgba(10,10,10,.03);border-color:rgba(10,10,10,.08)}
 .cart-item:hover{border-color:rgba(181,138,36,.3);background:rgba(181,138,36,.05)}
 
-/* TOGGLE MODO */
+/* TOGGLE TEMA */
 .theme-toggle{position:fixed;top:100px;right:20px;z-index:40;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s}
 @media(max-width:768px){.theme-toggle{top:90px;right:16px;width:44px;height:44px}}
 
@@ -144,7 +177,7 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
 </head>
 <body x-data="app()" x-init="init()" :class="darkMode ? '' : 'light-mode'">
 
-<!-- LOADING CON LOGO REAL -->
+<!-- LOADING -->
 <div id="loader">
  <div class="text-center">
   <img src="/static/logo1.jpg" alt="Logo Dr. Grijalba" class="loader-logo mx-auto mb-4">
@@ -158,7 +191,7 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  <div class="blob blob-2"></div>
 </div>
 
-<!-- TOGGLE MODO OSCURO/CLARO -->
+<!-- TOGGLE MODO -->
 <button @click="darkMode=!darkMode" class="theme-toggle glass" :title="darkMode ? 'Modo claro' : 'Modo oscuro'">
  <template x-if="darkMode">
   <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
@@ -226,7 +259,7 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  </div>
 </div>
 
-<!-- HERO -->
+<!-- HERO - VIDEO1 -->
 <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
  <video class="hero-video" autoplay muted loop playsinline poster="/static/01_HIFU_Facial.png">
   <source src="/videos/video1.mp4" type="video/mp4">
@@ -254,7 +287,7 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  </div>
 </section>
 
-<!-- MARQUEE ANIMADO -->
+<!-- MARQUEE -->
 <div class="py-8 border-y border-gold/10 overflow-hidden" :class="darkMode ? 'bg-deepblack/50' : 'bg-ivory/50'">
  <div class="marquee-track whitespace-nowrap">
   <div class="flex gap-12 px-6 text-sm tracking-[0.3em] uppercase font-display" :class="darkMode ? 'text-white/30' : 'text-deepblack/30'">
@@ -268,13 +301,13 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  </div>
 </div>
 
-<!-- DOCTOR -->
+<!-- DOCTOR - VIDEO2 -->
 <section id="doctor" class="relative py-24 md:py-32">
  <div class="max-w-7xl mx-auto px-4 md:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
   <div class="reveal relative">
    <div class="absolute -inset-4 bg-gradient-to-br from-gold/20 to-transparent rounded-3xl blur-2xl"></div>
    <video controls class="relative w-full rounded-2xl shadow-2xl border border-gold/20 bg-black" poster="/static/01_HIFU_Facial.png">
-    <source src="/videos/video1.mp4" type="video/mp4">
+    <source src="/videos/video2.mp4" type="video/mp4">
     Tu navegador no soporta video.
    </video>
   </div>
@@ -327,49 +360,48 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  </div>
 </section>
 
-<!-- CASOS DE ÉXITO - CARRUSEL AUTOMÁTICO INFINITO -->
-<section id="casos" class="relative py-24 md:py-32">
+<!-- CASOS DE ÉXITO - COVERFLOW -->
+<section id="casos" class="relative py-24 md:py-32 overflow-hidden">
  <div class="max-w-7xl mx-auto px-4 md:px-6">
   <div class="text-center mb-16 reveal">
    <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Resultados Reales</p>
    <h2 class="display-text text-4xl md:text-6xl font-light mb-4" :class="darkMode ? 'text-white' : 'text-deepblack'">Casos de <span class="gold-gradient italic font-serif">éxito</span></h2>
-   <p class="text-sm max-w-2xl mx-auto" :class="darkMode ? 'text-white/50' : 'text-deepblack/50'">Todos los casos publicados cuentan con consentimiento expreso. Los resultados varían según cada persona.</p>
+   <p class="text-sm max-w-2xl mx-auto" :class="darkMode ? 'text-white/50' : 'text-deepblack/50'">Desliza para explorar los resultados. Cada caso cuenta con consentimiento expreso del paciente.</p>
   </div>
   
   <div class="relative reveal">
-   <div class="carousel-wrapper">
-    <div class="carousel-track-infinite" :style="'transform: translateX(-' + (currentCase * slideWidth) + '%)'">
+   <button @click="prevCase" class="coverflow-nav coverflow-prev" aria-label="Anterior">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+   </button>
+   <button @click="nextCase" class="coverflow-nav coverflow-next" aria-label="Siguiente">
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+   </button>
+
+   <div class="coverflow-container">
+    <div class="coverflow-track">
      <template x-for="(img,idx) in caseImages" :key="idx">
-      <div class="carousel-slide-auto">
-       <div @click="openLightbox(idx)" class="relative rounded-2xl overflow-hidden glass-gold p-2 cursor-pointer group h-[400px] md:h-[500px]">
-        <img :src="img" :alt="'Caso '+(idx+1)" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-500" @error="$event.target.style.opacity='0.3'">
-        <div class="absolute inset-0 bg-gradient-to-t from-deepblack/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-center pb-8">
-         <span class="glass px-6 py-3 rounded-full text-gold text-sm tracking-widest">VER IMAGEN COMPLETA</span>
-        </div>
-        <div class="absolute bottom-4 left-4 glass rounded-full px-4 py-2">
-         <span class="text-gold text-xs tracking-widest">CASO <span x-text="idx+1"></span></span>
-        </div>
-       </div>
+      <div @click="openLightbox(idx)" 
+           class="coverflow-slide"
+           :class="getSlideClass(idx)"
+           @mouseenter="stopAutoPlay()"
+           @mouseleave="startAutoPlay()">
+       <div class="case-badge">CASO <span x-text="String(idx+1).padStart(2,'0')"></span></div>
+       <img :src="img" :alt="'Caso '+(idx+1)" loading="lazy">
       </div>
      </template>
     </div>
    </div>
-   
-   <!-- Controles -->
-   <div class="flex items-center justify-center gap-4 mt-8">
-    <button @click="prevCase" class="glass w-12 h-12 rounded-full flex items-center justify-center text-gold hover:bg-gold hover:text-deepblack transition disabled:opacity-30" :disabled="currentCase===0">
-     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-    </button>
-    <div class="flex gap-2">
-     <template x-for="(img,idx) in caseImages" :key="idx">
-      <button @click="goToCase(idx)" class="h-1.5 rounded-full transition-all" :class="currentCase===idx ? 'w-8 bg-gold' : 'w-1.5 ' + (darkMode ? 'bg-white/20' : 'bg-deepblack/20')"></button>
-     </template>
-    </div>
-    <button @click="nextCase" class="glass w-12 h-12 rounded-full flex items-center justify-center text-gold hover:bg-gold hover:text-deepblack transition disabled:opacity-30" :disabled="currentCase>=maxCase">
-     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-    </button>
+
+   <div class="coverflow-dots">
+    <template x-for="(img,idx) in caseImages" :key="idx">
+     <button @click="goToCase(idx)" class="coverflow-dot" :class="currentCase===idx ? 'active' : ''"></button>
+    </template>
    </div>
-   <p class="text-center text-xs mt-4" :class="darkMode ? 'text-white/40' : 'text-deepblack/40'">Carrusel automático · Click en una imagen para ampliar</p>
+
+   <p class="text-center text-xs mt-6" :class="darkMode ? 'text-white/40' : 'text-deepblack/40'">
+    <span class="inline-block w-2 h-2 bg-gold rounded-full mr-2 animate-pulse"></span>
+    Carrusel automático · Click para ampliar · Desliza para explorar
+   </p>
   </div>
  </div>
 </section>
@@ -463,7 +495,7 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  </div>
 </footer>
 
-<!-- WHATSAPP FLOTANTE -->
+<!-- WHATSAPP -->
 <div class="wa-float">
  <div class="wa-tooltip">¿Necesitas ayuda? Escríbenos</div>
  <a href="https://wa.me/573014521916?text=Hola%20Dr.%20Grijalba,%20quiero%20agendar%20una%20valoración" target="_blank" class="wa-btn" aria-label="WhatsApp">
@@ -471,10 +503,8 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
  </a>
 </div>
 
-<!-- OVERLAY CARRITO -->
+<!-- CARRITO -->
 <div class="cart-overlay" :class="cartOpen ? 'active' : ''" @click="cartOpen=false"></div>
-
-<!-- CARRITO LATERAL -->
 <div class="cart-drawer" :class="cartOpen ? 'active' : ''">
  <div class="sticky top-0 backdrop-blur-xl border-b border-gold/20 p-6 z-10" :class="darkMode ? 'bg-deepblack/95' : 'bg-ivory/95'">
   <div class="flex justify-between items-center">
@@ -495,13 +525,12 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
      <p class="text-sm font-medium truncate" :class="darkMode ? 'text-white' : 'text-deepblack'" x-text="c.name"></p>
      <p class="text-gold text-sm mt-1" x-text="c.price"></p>
     </div>
-    <button @click="cart.splice(i,1)" class="w-8 h-8 rounded-full flex items-center justify-center transition flex-shrink-0" :class="darkMode ? 'bg-white/5 text-white/40 hover:text-red-400 hover:bg-red-400/10' : 'bg-deepblack/5 text-deepblack/40 hover:text-red-500 hover:bg-red-400/10'">✕</button>
+    <button @click="cart.splice(i,1)" class="w-8 h-8 rounded-full flex items-center justify-center transition flex-shrink-0" :class="darkMode ? 'bg-white/5 text-white/40 hover:text-red-400' : 'bg-deepblack/5 text-deepblack/40 hover:text-red-500'">✕</button>
    </div>
   </template>
   <div x-show="!cart.length" class="text-center py-16">
    <svg class="w-16 h-16 mx-auto mb-4" :class="darkMode ? 'text-white/20' : 'text-deepblack/20'" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.1 1.7.8 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
    <p class="text-sm" :class="darkMode ? 'text-white/40' : 'text-deepblack/40'">Tu carrito está vacío</p>
-   <p class="text-xs mt-2" :class="darkMode ? 'text-white/30' : 'text-deepblack/30'">Explora nuestros tratamientos</p>
   </div>
  </div>
  <div x-show="cart.length" class="sticky bottom-0 backdrop-blur-xl border-t border-gold/20 p-6" :class="darkMode ? 'bg-deepblack/95' : 'bg-ivory/95'">
@@ -539,37 +568,56 @@ body.light-mode ::-webkit-scrollbar-track{background:#F8F7F4}
 <script>
 function app(){return{
  darkMode:true,scrolled:false,menuOpen:false,modalOpen:false,cartOpen:false,lightboxOpen:false,lightboxIndex:0,
- currentCase:0,slideWidth:100,autoPlayInterval:null,
+ currentCase:0,autoPlayInterval:null,
  selected:null,treatments:[],msg:'',
  form:{name:'',email:'',phone:'',treatment_interest:'Valoración General',message:'',consent:false},
  caseImages:['/static/antesydespues1.jpg','/static/antesydespues2.jpg','/static/antesydespues3.jpg','/static/antesydespues4.jpg','/static/antesydespues5.jpg','/static/antesydespues6.jpg'],
  cart:[],
  get cartTotal(){const total=this.cart.reduce((s,c)=>s+parseInt(c.price.replace(/[^0-9]/g,''))||0,0);return '$'+total.toLocaleString('es-CO');},
- get maxCase(){const w=window.innerWidth;if(w>=1024)return Math.max(0,this.caseImages.length-3);if(w>=768)return Math.max(0,this.caseImages.length-2);return Math.max(0,this.caseImages.length-1);},
+ getSlideClass(idx){
+  const diff=idx-this.currentCase;
+  const total=this.caseImages.length;
+  let normalizedDiff=diff;
+  if(diff>total/2) normalizedDiff=diff-total;
+  if(diff<-total/2) normalizedDiff=diff+total;
+  if(normalizedDiff===0) return 'active';
+  if(normalizedDiff===-1||normalizedDiff===total-1) return 'prev-1';
+  if(normalizedDiff===1||normalizedDiff===-(total-1)) return 'next-1';
+  if(normalizedDiff===-2||normalizedDiff===total-2) return 'prev-2';
+  if(normalizedDiff===2||normalizedDiff===-(total-2)) return 'next-2';
+  return 'hidden-slide';
+ },
  async init(){
   setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1500);
   try{
    const res=await fetch('/api/treatments');
    if(res.ok) this.treatments=await res.json();
-   else console.error('API error:',res.status);
-  }catch(e){console.error('Fetch error:',e);}
+  }catch(e){console.error(e);}
   const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')),{threshold:.1});
   setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>io.observe(el)),1600);
   addEventListener('scroll',()=>{this.scrolled=scrollY>50});
-  addEventListener('resize',()=>{this.updateSlideWidth()});
-  this.updateSlideWidth();
   this.startAutoPlay();
+  let startX=0;
+  const track=document.querySelector('.coverflow-track');
+  if(track){
+   track.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;this.stopAutoPlay();},{passive:true});
+   track.addEventListener('touchend',e=>{
+    const diff=e.changedTouches[0].clientX-startX;
+    if(Math.abs(diff)>50){if(diff<0) this.nextCase(); else this.prevCase();}
+    this.startAutoPlay();
+   },{passive:true});
+  }
  },
- updateSlideWidth(){const w=window.innerWidth;if(w>=1024)this.slideWidth=33.333;else if(w>=768)this.slideWidth=50;else this.slideWidth=100;},
  startAutoPlay(){
+  this.stopAutoPlay();
   this.autoPlayInterval=setInterval(()=>{
-   if(this.currentCase<this.maxCase){this.currentCase++;}
-   else{this.currentCase=0;}
-  },3500);
+   if(this.currentCase<this.caseImages.length-1) this.currentCase++;
+   else this.currentCase=0;
+  },4000);
  },
  stopAutoPlay(){if(this.autoPlayInterval)clearInterval(this.autoPlayInterval);},
- nextCase(){this.stopAutoPlay();if(this.currentCase<this.maxCase)this.currentCase++;else this.currentCase=0;this.startAutoPlay();},
- prevCase(){this.stopAutoPlay();if(this.currentCase>0)this.currentCase--;else this.currentCase=this.maxCase;this.startAutoPlay();},
+ nextCase(){this.stopAutoPlay();if(this.currentCase<this.caseImages.length-1) this.currentCase++;else this.currentCase=0;this.startAutoPlay();},
+ prevCase(){this.stopAutoPlay();if(this.currentCase>0) this.currentCase--;else this.currentCase=this.caseImages.length-1;this.startAutoPlay();},
  goToCase(idx){this.stopAutoPlay();this.currentCase=idx;this.startAutoPlay();},
  openLightbox(idx){this.lightboxIndex=idx;this.lightboxOpen=true;document.body.style.overflow='hidden';this.stopAutoPlay();},
  closeLightbox(){this.lightboxOpen=false;document.body.style.overflow='';this.startAutoPlay();},
