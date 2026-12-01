@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+clinic.db
+.env
+.vscode/
+*.db
