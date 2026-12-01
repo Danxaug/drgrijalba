@@ -1,13 +1,13 @@
 ﻿from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import List, Optional
-import os
+from typing import List
 
 app = FastAPI(title="STIVEN GRIJALBA - API Premium")
 
-# CORS para Vercel
+# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -16,7 +16,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Modelos Pydantic
+# SERVIR ARCHIVOS ESTÁTICOS (imágenes y videos)
+app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/videos", StaticFiles(directory="videos"), name="videos")
+
+# Modelos
 class Treatment(BaseModel):
     slug: str
     name: str
@@ -39,11 +43,7 @@ class LeadCreate(BaseModel):
     message: str
     consent: bool = False
 
-class LeadResponse(BaseModel):
-    status: str
-    message: str
-
-# Datos en memoria (perfecto para Vercel serverless)
+# Datos en memoria
 TREATMENTS = [
     Treatment(
         slug="hifu-facial",
@@ -131,10 +131,9 @@ TREATMENTS = [
     ),
 ]
 
-# Almacenamiento en memoria para leads (demo)
 leads_db = []
 
-# API Endpoints
+# Endpoints
 @app.get("/api/treatments", response_model=List[Treatment])
 def list_treatments():
     return TREATMENTS
@@ -146,10 +145,10 @@ def get_treatment(slug: str):
             return t
     raise HTTPException(status_code=404, detail="Tratamiento no encontrado")
 
-@app.post("/api/contact", response_model=LeadResponse)
+@app.post("/api/contact")
 def create_lead(lead: LeadCreate):
     leads_db.append(lead.dict())
-    print(f"Nuevo lead recibido: {lead.name} - {lead.email} - {lead.phone}")
+    print(f"Nuevo lead: {lead.name} - {lead.email}")
     return {"status": "success", "message": "Solicitud recibida. El equipo del Dr. Grijalba te contactará."}
 
 @app.get("/api/leads")
@@ -159,6 +158,10 @@ def list_leads(request: Request):
         return JSONResponse({"error": "No autorizado"}, status_code=403)
     return leads_db
 
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
 # Páginas
 @app.get("/")
 def home():
@@ -167,8 +170,3 @@ def home():
 @app.get("/admin")
 def admin():
     return FileResponse("templates/admin.html")
-
-# Health check para Vercel
-@app.get("/api/health")
-def health():
-    return {"status": "ok", "service": "Dr. Grijalba API"}
