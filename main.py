@@ -15,7 +15,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Modelos
 class Treatment(BaseModel):
     slug: str
     name: str
@@ -38,7 +37,6 @@ class LeadCreate(BaseModel):
     message: str
     consent: bool = False
 
-# Datos
 TREATMENTS = [
     Treatment(slug="hifu-facial", name="HIFU Facial", category="Rejuvenecimiento",
         tagline="Reafirma, levanta y rejuvenece tu rostro sin cirugía",
@@ -104,7 +102,6 @@ TREATMENTS = [
 
 leads_db = []
 
-# API
 @app.get("/api/treatments", response_model=List[Treatment])
 def list_treatments():
     return TREATMENTS
@@ -132,7 +129,6 @@ def list_leads(request: Request):
 def health():
     return {"status":"ok"}
 
-# ARCHIVOS ESTÁTICOS (esto SÍ funciona en Vercel)
 @app.get("/static/{filepath:path}")
 def serve_static(filepath: str):
     file_path = Path("static") / filepath
@@ -147,7 +143,6 @@ def serve_videos(filepath: str):
         return FileResponse(file_path, media_type="video/mp4")
     raise HTTPException(404, "Video no encontrado")
 
-# Páginas
 @app.get("/")
 def home():
     return FileResponse("templates/index.html")
