@@ -1,13 +1,12 @@
 ﻿from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
-from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List
+from pathlib import Path
 
 app = FastAPI(title="STIVEN GRIJALBA - API Premium")
 
-# CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -15,10 +14,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# SERVIR ARCHIVOS ESTÁTICOS (imágenes y videos)
-app.mount("/static", StaticFiles(directory="static"), name="static")
-app.mount("/videos", StaticFiles(directory="videos"), name="videos")
 
 # Modelos
 class Treatment(BaseModel):
@@ -43,97 +38,73 @@ class LeadCreate(BaseModel):
     message: str
     consent: bool = False
 
-# Datos en memoria
+# Datos
 TREATMENTS = [
-    Treatment(
-        slug="hifu-facial",
-        name="HIFU Facial",
-        category="Rejuvenecimiento",
+    Treatment(slug="hifu-facial", name="HIFU Facial", category="Rejuvenecimiento",
         tagline="Reafirma, levanta y rejuvenece tu rostro sin cirugía",
         description="Lifting no quirúrgico que trabaja en profundidad para tensar la piel y devolver el contorno facial.",
         objective="Reposicionar tejidos y estimular colágeno sin bisturí.",
         technology="Ultrasonido focalizado de alta intensidad (HIFU).",
-        benefits=["Efecto lifting sin bisturí", "Mejora la firmeza y elasticidad", "Reduce arrugas y flacidez", "Resultados visibles desde la primera sesión"],
+        benefits=["Efecto lifting sin bisturí","Mejora la firmeza y elasticidad","Reduce arrugas y flacidez","Resultados visibles desde la primera sesión"],
         indications="Flacidez leve a moderada en rostro y cuello.",
         considerations="No sustituye una cirugía; los resultados varían según cada paciente.",
-        faq=[{"q": "¿Duele?", "a": "Suele ser tolerable; se maneja con anestesia tópica."}, {"q": "¿Cuánto dura el efecto?", "a": "Depende del paciente; se planifican sesiones de mantenimiento."}],
-        image="/static/01_HIFU_Facial.png"
-    ),
-    Treatment(
-        slug="laser-co2-fraccionado",
-        name="Láser CO2 Fraccionado",
-        category="Rejuvenecimiento",
+        faq=[{"q":"¿Duele?","a":"Suele ser tolerable; se maneja con anestesia tópica."},{"q":"¿Cuánto dura el efecto?","a":"Depende del paciente; se planifican sesiones de mantenimiento."}],
+        image="/static/01_HIFU_Facial.png"),
+    Treatment(slug="laser-co2-fraccionado", name="Láser CO2 Fraccionado", category="Rejuvenecimiento",
         tagline="Renueva tu piel, revela una versión más joven",
         description="Renovación cutánea que mejora textura, manchas y cicatrices con recuperación rápida.",
         objective="Reprogramar la piel para un aspecto más uniforme y luminoso.",
         technology="Láser CO2 fraccionado.",
-        benefits=["Mejora la textura y calidad de la piel", "Reduce arrugas y líneas de expresión", "Minimiza poros y cicatrices", "Trata manchas y lesiones pigmentarias", "Estimula la producción de colágeno"],
+        benefits=["Mejora la textura y calidad de la piel","Reduce arrugas y líneas de expresión","Minimiza poros y cicatrices","Trata manchas y lesiones pigmentarias","Estimula la producción de colágeno"],
         indications="Envejecimiento cutáneo, cicatrices, poros dilatados, manchas.",
         considerations="Requiere fotoprotección estricta posterior.",
-        faq=[{"q": "¿Hay recuperación?", "a": "Es rápida; enrojecimiento los primeros días."}, {"q": "¿Cuántas sesiones?", "a": "Se define en la valoración médica."}],
-        image="/static/02_Laser_CO2_Fraccionado.png"
-    ),
-    Treatment(
-        slug="laser-ndyag",
-        name="Láser Nd:YAG",
-        category="Piel y Pigmentación",
+        faq=[{"q":"¿Hay recuperación?","a":"Es rápida; enrojecimiento los primeros días."},{"q":"¿Cuántas sesiones?","a":"Se define en la valoración médica."}],
+        image="/static/02_Laser_CO2_Fraccionado.png"),
+    Treatment(slug="laser-ndyag", name="Láser Nd:YAG", category="Piel y Pigmentación",
         tagline="Recupera la uniformidad de tu piel",
         description="Tecnología avanzada para una piel más uniforme, tratamiento de pigmentos y remoción de tatuajes.",
         objective="Eliminar pigmentaciones y mejorar la uniformidad cutánea.",
         technology="Láser Nd:YAG.",
-        benefits=["Elimina manchas y pigmentaciones", "Remueve tatuajes", "Mejora la textura y calidad de la piel", "Estimula la producción de colágeno"],
+        benefits=["Elimina manchas y pigmentaciones","Remueve tatuajes","Mejora la textura y calidad de la piel","Estimula la producción de colágeno"],
         indications="Melasma, léntigos, tatuajes, lesiones pigmentarias.",
         considerations="Seguro, efectivo y mínimamente invasivo; requiere valoración de fototipo.",
-        faq=[{"q": "¿Sirve para tatuajes?", "a": "Sí, es una de sus aplicaciones."}, {"q": "¿Duele?", "a": "Molestia leve; se maneja en consulta."}],
-        image="/static/03_Laser_NdYAG.png"
-    ),
-    Treatment(
-        slug="armonizacion-facial",
-        name="Armonización Facial",
-        category="Armonización",
+        faq=[{"q":"¿Sirve para tatuajes?","a":"Sí, es una de sus aplicaciones."},{"q":"¿Duele?","a":"Molestia leve; se maneja en consulta."}],
+        image="/static/03_Laser_NdYAG.png"),
+    Treatment(slug="armonizacion-facial", name="Armonización Facial", category="Armonización",
         tagline="El balance que tu rostro necesita",
         description="Diseño de labios y mentón con criterio médico para resaltar tu esencia de forma natural.",
         objective="Equilibrar proporciones faciales sin perder naturalidad.",
         technology="Rellenos de ácido hialurónico (según indicación médica).",
-        benefits=["Definición de labios", "Proyección y perfilado de mentón", "Equilibrio de facciones", "Resultado natural"],
+        benefits=["Definición de labios","Proyección y perfilado de mentón","Equilibrio de facciones","Resultado natural"],
         indications="Desequilibrio de proporciones faciales, labios finos, mentón retraído.",
         considerations="No se garantizan resultados idénticos; el objetivo es armonía, no cambio de identidad.",
-        faq=[{"q": "¿Se ve natural?", "a": "El criterio médico busca equilibrio, no exceso."}, {"q": "¿Cuánto dura?", "a": "Variable según producto y metabolismo."}],
-        image="/static/04_Armonizacion_Facial.png"
-    ),
-    Treatment(
-        slug="caida-de-cabello",
-        name="Tratamiento de Caída de Cabello",
-        category="Capilar",
+        faq=[{"q":"¿Se ve natural?","a":"El criterio médico busca equilibrio, no exceso."},{"q":"¿Cuánto dura?","a":"Variable según producto y metabolismo."}],
+        image="/static/04_Armonizacion_Facial.png"),
+    Treatment(slug="caida-de-cabello", name="Tratamiento de Caída de Cabello", category="Capilar",
         tagline="Recupera la densidad y fuerza de tu cabello",
         description="Enfoque médico para frenar la caída progresiva y estimular el folículo piloso.",
         objective="Detener la caída y aumentar la densidad capilar.",
         technology="A CONFIRMAR POR EL CLIENTE.",
-        benefits=["Frena la caída progresiva", "Estimula el folículo piloso", "Mejora la densidad capilar", "Fortalece el cabello existente"],
+        benefits=["Frena la caída progresiva","Estimula el folículo piloso","Mejora la densidad capilar","Fortalece el cabello existente"],
         indications="Efluvio, alopecia androgenética, cabello debilitado.",
         considerations="Requiere diagnóstico previo.",
-        faq=[{"q": "¿Necesito estudio previo?", "a": "Sí, la valoración define el protocolo."}, {"q": "¿Cuándo veo resultados?", "a": "Progresivos; se planifican sesiones."}],
-        image="/static/05_Tratamiento_Caida_de_Cabello.png"
-    ),
-    Treatment(
-        slug="rejuvenecimiento-integral",
-        name="Programa de Rejuvenecimiento Integral",
-        category="Antiaging",
+        faq=[{"q":"¿Necesito estudio previo?","a":"Sí, la valoración define el protocolo."},{"q":"¿Cuándo veo resultados?","a":"Progresivos; se planifican sesiones."}],
+        image="/static/05_Tratamiento_Caida_de_Cabello.png"),
+    Treatment(slug="rejuvenecimiento-integral", name="Programa de Rejuvenecimiento Integral", category="Antiaging",
         tagline="La ciencia de rejuvenecer, el arte de resaltar tu esencia",
         description="Protocolo personalizado que combina tecnologías de la clínica según tu diagnóstico.",
         objective="Plan antienvejecimiento global con criterio médico.",
         technology="Combinación de HIFU, láser y armonización según indicación.",
-        benefits=["Plan 100% personalizado", "Visión global del rostro", "Piel más firme y luminosa", "Seguimiento médico continuo"],
+        benefits=["Plan 100% personalizado","Visión global del rostro","Piel más firme y luminosa","Seguimiento médico continuo"],
         indications="Pacientes que buscan un plan integral.",
         considerations="Se construye tras la valoración.",
-        faq=[{"q": "¿Es un solo procedimiento?", "a": "No, es un plan combinado."}, {"q": "¿Cómo empiezo?", "a": "Agendando una valoración médica."}],
-        image="/static/06_Programa_Rejuvenecimiento_Integral.png"
-    ),
+        faq=[{"q":"¿Es un solo procedimiento?","a":"No, es un plan combinado."},{"q":"¿Cómo empiezo?","a":"Agendando una valoración médica."}],
+        image="/static/06_Programa_Rejuvenecimiento_Integral.png"),
 ]
 
 leads_db = []
 
-# Endpoints
+# API
 @app.get("/api/treatments", response_model=List[Treatment])
 def list_treatments():
     return TREATMENTS
@@ -143,24 +114,38 @@ def get_treatment(slug: str):
     for t in TREATMENTS:
         if t.slug == slug:
             return t
-    raise HTTPException(status_code=404, detail="Tratamiento no encontrado")
+    raise HTTPException(404, "No encontrado")
 
 @app.post("/api/contact")
 def create_lead(lead: LeadCreate):
     leads_db.append(lead.dict())
-    print(f"Nuevo lead: {lead.name} - {lead.email}")
-    return {"status": "success", "message": "Solicitud recibida. El equipo del Dr. Grijalba te contactará."}
+    print(f"Lead: {lead.name} - {lead.email}")
+    return {"status":"success","message":"Solicitud recibida. El equipo del Dr. Grijalba te contactará."}
 
 @app.get("/api/leads")
 def list_leads(request: Request):
-    token = request.query_params.get("token")
-    if token != "grijalba2026":
-        return JSONResponse({"error": "No autorizado"}, status_code=403)
+    if request.query_params.get("token") != "grijalba2026":
+        return JSONResponse({"error":"No autorizado"}, status_code=403)
     return leads_db
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok"}
+    return {"status":"ok"}
+
+# ARCHIVOS ESTÁTICOS (esto SÍ funciona en Vercel)
+@app.get("/static/{filepath:path}")
+def serve_static(filepath: str):
+    file_path = Path("static") / filepath
+    if file_path.exists() and file_path.is_file():
+        return FileResponse(file_path)
+    raise HTTPException(404, "Archivo no encontrado")
+
+@app.get("/videos/{filepath:path}")
+def serve_videos(filepath: str):
+    file_path = Path("videos") / filepath
+    if file_path.exists() and file_path.is_file():
+        return FileResponse(file_path, media_type="video/mp4")
+    raise HTTPException(404, "Video no encontrado")
 
 # Páginas
 @app.get("/")

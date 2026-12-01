@@ -6,24 +6,15 @@
 <title>Dr. Stiven Grijalba · Medicina Estética de Vanguardia</title>
 <meta name="description" content="Medicina estética y antienvejecimiento en Cali. Tecnología de punta, criterio médico, resultados naturales.">
 
-<!-- Open Graph para WhatsApp/Facebook -->
+<!-- Open Graph para WhatsApp -->
 <meta property="og:title" content="Dr. Stiven Grijalba · Medicina Estética">
 <meta property="og:description" content="La ciencia de rejuvenecer. El arte de resaltar tu esencia.">
 <meta property="og:image" content="/static/logo1.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://drigrijalba.vercel.app">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dr. Stiven Grijalba · Medicina Estética">
-<meta name="twitter:description" content="La ciencia de rejuvenecer.">
-<meta name="twitter:image" content="/static/logo1.jpg">
-
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<!-- Favicon SVG inline (no depende de archivo) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230A0A0A' stroke='%23B58A24' stroke-width='2'/%3E%3Ctext x='50' y='62' font-family='serif' font-size='36' font-weight='700' fill='%23B58A24' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/static/logo1.jpg">
 
 <script src="https://cdn.tailwindcss.com"></script>
@@ -37,99 +28,95 @@ tailwind.config={theme:{extend:{colors:{gold:{DEFAULT:"#B58A24",light:"#D9BD57",
 html,body{overflow-x:hidden}
 body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 
-/* LOADING SCREEN CON LOGO */
 #loader{position:fixed;inset:0;z-index:9999;background:#0A0A0A;display:flex;align-items:center;justify-content:center;transition:opacity .8s,visibility .8s}
 #loader.hidden{opacity:0;visibility:hidden}
-.loader-logo-img{width:100px;height:100px;border-radius:50%;border:2px solid #B58A24;animation:pulse 1.5s infinite;object-fit:cover}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.7}}
+.loader-ring{width:80px;height:80px;border:2px solid rgba(181,138,36,.2);border-top-color:#B58A24;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* BLOBS */
 .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.3;animation:float 20s infinite ease-in-out}
 .blob-1{width:400px;height:400px;background:#B58A24;top:-100px;left:-100px}
 .blob-2{width:300px;height:300px;background:#D9BD57;bottom:-50px;right:-50px;animation-delay:-7s}
 @keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(.9)}}
 
-/* HERO VIDEO - AJUSTADO PARA VER LA CARA */
-.hero-video{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;object-position:center 20%;opacity:.5}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,.85) 0%,rgba(10,10,10,.5) 50%,rgba(181,138,36,.15) 100%)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;opacity:.5}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,.9) 0%,rgba(10,10,10,.5) 50%,rgba(181,138,36,.15) 100%)}
 
-/* GRADIENTE DORADO */
 .gold-gradient{background:linear-gradient(135deg,#B58A24,#D9BD57,#B58A24);background-size:200% 200%;animation:gradientShift 3s ease infinite;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 @keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
-/* GLASSMORPHISM */
 .glass{background:rgba(255,255,255,0.05);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1)}
 .glass-gold{background:rgba(181,138,36,0.08);backdrop-filter:blur(20px);border:1px solid rgba(181,138,36,0.2)}
 
-/* SCROLL REVEAL */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
 .reveal-delay-1{transition-delay:.1s}
 .reveal-delay-2{transition-delay:.2s}
 .reveal-delay-3{transition-delay:.3s}
 
-/* TILT CARD */
-.tilt-card{transform-style:preserve-3d;transition:transform .3s}
-.tilt-card:hover{transform:perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.02)}
+.tilt-card{transform-style:preserve-3d;transition:transform .4s}
+.tilt-card:hover{transform:perspective(1000px) rotateX(3deg) rotateY(-3deg) scale(1.02)}
 
-/* RIPPLE */
 .ripple{position:relative;overflow:hidden}
 .ripple::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.3) 0%,transparent 70%);transform:scale(0);opacity:0;transition:transform .6s,opacity .6s}
 .ripple:active::after{transform:scale(2);opacity:1;transition:0s}
 
-/* MENÚ HAMBURGUESA FULL SCREEN */
+/* MENÚ MÓVIL */
 .mobile-menu{position:fixed;inset:0;z-index:60;background:rgba(10,10,10,.98);backdrop-filter:blur(30px);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s}
 .mobile-menu.active{opacity:1;visibility:visible}
 .mobile-menu a{font-size:1.5rem;padding:1rem;opacity:0;transform:translateY(20px);transition:all .3s}
 .mobile-menu.active a{opacity:1;transform:translateY(0)}
-.mobile-menu.active a:nth-child(1){transition-delay:.1s}
-.mobile-menu.active a:nth-child(2){transition-delay:.15s}
-.mobile-menu.active a:nth-child(3){transition-delay:.2s}
-.mobile-menu.active a:nth-child(4){transition-delay:.25s}
-.mobile-menu.active a:nth-child(5){transition-delay:.3s}
-.mobile-menu.active a:nth-child(6){transition-delay:.35s}
-.mobile-menu.active a:nth-child(7){transition-delay:.4s}
+.mobile-menu.active a:nth-child(3){transition-delay:.1s}
+.mobile-menu.active a:nth-child(4){transition-delay:.15s}
+.mobile-menu.active a:nth-child(5){transition-delay:.2s}
+.mobile-menu.active a:nth-child(6){transition-delay:.25s}
+.mobile-menu.active a:nth-child(7){transition-delay:.3s}
+.mobile-menu.active a:nth-child(8){transition-delay:.35s}
+.mobile-menu.active a:nth-child(9){transition-delay:.4s}
 @media(min-width:1024px){.mobile-menu{display:none}}
 
-/* CARRUSEL */
-.carousel{scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.carousel::-webkit-scrollbar{display:none}
-.carousel-slide{scroll-snap-align:center;flex-shrink:0}
+/* CARRUSEL CASOS */
+.carousel-container{position:relative;overflow:hidden}
+.carousel-track{display:flex;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.carousel-slide{min-width:100%;flex-shrink:0;padding:0 10px}
+@media(min-width:768px){.carousel-slide{min-width:50%}}
+@media(min-width:1024px){.carousel-slide{min-width:33.333%}}
 
-/* WHATSAPP FLOTANTE MEJORADO */
-.whatsapp-float{position:fixed;bottom:100px;right:20px;z-index:40;display:flex;align-items:center;gap:12px}
-.whatsapp-btn{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.4);animation:bounce 2s infinite;transition:transform .3s}
-.whatsapp-btn:hover{transform:scale(1.1)}
-.whatsapp-tooltip{background:#25D366;color:white;padding:8px 16px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transform:translateX(10px);transition:all .3s}
-.whatsapp-float:hover .whatsapp-tooltip{opacity:1;transform:translateX(0)}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media(min-width:1024px){.whatsapp-float{bottom:30px}}
+/* WHATSAPP FLOTANTE ELEGANTE */
+.wa-float{position:fixed;bottom:100px;right:20px;z-index:40;display:flex;align-items:center;gap:12px}
+.wa-btn{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#25D366 0%,#128C7E 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.35);transition:all .3s;position:relative}
+.wa-btn::before{content:"";position:absolute;inset:-4px;border-radius:50%;background:rgba(37,211,102,.3);animation:waPulse 2s infinite;z-index:-1}
+@keyframes waPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.4);opacity:0}}
+.wa-btn:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.5)}
+.wa-tooltip{background:rgba(10,10,10,.95);border:1px solid rgba(181,138,36,.3);color:white;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:500;white-space:nowrap;opacity:0;transform:translateX(10px);transition:all .3s;backdrop-filter:blur(10px)}
+.wa-float:hover .wa-tooltip{opacity:1;transform:translateX(0)}
+@media(min-width:1024px){.wa-float{bottom:30px}}
+@media(max-width:768px){.wa-float{bottom:90px;right:16px}.wa-btn{width:52px;height:52px}.wa-tooltip{display:none}}
 
 /* LIGHTBOX */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .4s}
 .lightbox.active{opacity:1;visibility:visible}
-.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px;transform:scale(.8);transition:transform .4s}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:12px;transform:scale(.85);transition:transform .4s}
 .lightbox.active img{transform:scale(1)}
-.lightbox-close{position:absolute;top:20px;right:20px;width:50px;height:50px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:24px;cursor:pointer;transition:all .3s}
-.lightbox-close:hover{background:rgba(181,138,36,.3);transform:rotate(90deg)}
-.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;background:rgba(255,255,255,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;transition:all .3s}
-.lightbox-nav:hover{background:rgba(181,138,36,.3)}
+.lightbox-close{position:absolute;top:20px;right:20px;width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:22px;cursor:pointer;transition:all .3s}
+.lightbox-close:hover{background:rgba(181,138,36,.3);border-color:rgba(181,138,36,.5);transform:rotate(90deg)}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;transition:all .3s}
+.lightbox-nav:hover{background:rgba(181,138,36,.3);border-color:rgba(181,138,36,.5)}
 .lightbox-prev{left:20px}
 .lightbox-next{right:20px}
-.lightbox-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-size:14px;letter-spacing:2px}
+.lightbox-counter{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.6);font-size:13px;letter-spacing:3px;font-family:"Space Grotesk",sans-serif}
 
 /* MODAL */
-.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:all .3s}
 .modal-overlay.active{opacity:1;visibility:visible}
-.modal-content{background:#1a1a1a;border:1px solid rgba(181,138,36,.3);border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.9);transition:transform .3s}
+.modal-content{background:#141414;border:1px solid rgba(181,138,36,.3);border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;transform:scale(.9);transition:transform .3s}
 .modal-overlay.active .modal-content{transform:scale(1)}
 
-/* CARRITO LATERAL PREMIUM */
-.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:450px;z-index:100;background:#0A0A0A;border-left:1px solid rgba(181,138,36,.2);transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto}
+/* CARRITO LATERAL */
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:100%;max-width:420px;z-index:100;background:#0A0A0A;border-left:1px solid rgba(181,138,36,.2);transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto}
 .cart-drawer.active{transform:translateX(0)}
 .cart-overlay{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:all .3s}
 .cart-overlay.active{opacity:1;visibility:visible}
-.cart-item{display:flex;gap:16px;padding:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;transition:all .3s}
+.cart-item{display:flex;gap:14px;padding:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;transition:all .3s}
 .cart-item:hover{border-color:rgba(181,138,36,.3);background:rgba(181,138,36,.05)}
 
 /* SCROLLBAR */
@@ -137,20 +124,19 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 ::-webkit-scrollbar-track{background:#0A0A0A}
 ::-webkit-scrollbar-thumb{background:#B58A24;border-radius:4px}
 
-/* RESPONSIVE */
 @media(max-width:768px){
- .hero-title{font-size:clamp(2.5rem,8vw,4rem)!important}
- .hero-subtitle{font-size:clamp(1rem,3vw,1.25rem)!important}
+ .hero-title{font-size:clamp(2.2rem,8vw,3.5rem)!important}
+ .hero-subtitle{font-size:clamp(.95rem,3vw,1.1rem)!important}
 }
 </style>
 </head>
 <body x-data="app()" x-init="init()">
 
-<!-- LOADING SCREEN CON LOGO REAL -->
+<!-- LOADING -->
 <div id="loader">
  <div class="text-center">
-  <img src="/static/logo1.jpg" alt="Logo" class="loader-logo-img mx-auto mb-4">
-  <p class="text-gold text-xs tracking-[0.3em] uppercase mt-4">Stiven Grijalba</p>
+  <div class="loader-ring mx-auto mb-4"></div>
+  <p class="text-gold text-xs tracking-[0.3em] uppercase mt-4 font-display">Stiven Grijalba</p>
  </div>
 </div>
 
@@ -160,14 +146,14 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
  <div class="blob blob-2"></div>
 </div>
 
-<!-- HEADER DESKTOP -->
-<header class="fixed top-0 w-full z-40 transition-all duration-500" :class="scrolled ? 'glass py-3' : 'py-6'">
- <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+<!-- HEADER -->
+<header class="fixed top-0 w-full z-40 transition-all duration-500" :class="scrolled ? 'glass py-3' : 'py-5'">
+ <div class="max-w-7xl mx-auto px-4 md:px-6 flex justify-between items-center">
   <a href="#inicio" class="flex items-center gap-3 group">
-   <img src="/static/logo1.jpg" class="h-12 w-12 rounded-full object-cover border-2 border-gold/30 group-hover:border-gold transition" alt="Logo">
+   <img src="/static/logo1.jpg" class="h-11 w-11 rounded-full object-cover border-2 border-gold/30 group-hover:border-gold transition" alt="Logo">
    <div>
-    <p class="font-display text-lg tracking-wider text-white">STIVEN <span class="text-gold">GRIJALBA</span></p>
-    <p class="text-[10px] tracking-[0.2em] text-white/50 uppercase">Medicina Estética</p>
+    <p class="font-display text-base md:text-lg tracking-wider text-white">STIVEN <span class="text-gold">GRIJALBA</span></p>
+    <p class="text-[9px] md:text-[10px] tracking-[0.2em] text-white/50 uppercase">Medicina Estética</p>
    </div>
   </a>
   <nav class="hidden lg:flex items-center gap-8 text-sm tracking-wide text-white/70">
@@ -178,7 +164,7 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
    <a href="#productos" class="hover:text-gold transition">Productos</a>
    <a href="#contacto" class="hover:text-gold transition">Contacto</a>
   </nav>
-  <div class="flex items-center gap-4">
+  <div class="flex items-center gap-3">
    <button @click="cartOpen=true" class="relative glass w-11 h-11 rounded-full flex items-center justify-center text-white hover:text-gold transition">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.3 2.3c-.6.6-.1 1.7.8 1.7H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
     <span x-show="cart.length" x-text="cart.length" class="absolute -top-1 -right-1 bg-gold text-deepblack text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold"></span>
@@ -191,7 +177,7 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
  </div>
 </header>
 
-<!-- MENÚ HAMBURGUESA FULL SCREEN -->
+<!-- MENÚ MÓVIL -->
 <div class="mobile-menu" :class="menuOpen ? 'active' : ''">
  <button @click="menuOpen=false" class="absolute top-6 right-6 w-12 h-12 glass rounded-full flex items-center justify-center text-white">
   <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -199,14 +185,15 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
  <div class="text-center mb-8">
   <img src="/static/logo1.jpg" class="w-20 h-20 rounded-full mx-auto mb-4 border-2 border-gold/30" alt="Logo">
   <p class="font-display text-xl text-white">STIVEN <span class="text-gold">GRIJALBA</span></p>
+  <p class="text-[10px] tracking-[0.2em] text-white/50 uppercase mt-1">Medicina Estética</p>
  </div>
  <a href="#inicio" @click="menuOpen=false" class="text-white hover:text-gold transition block">Inicio</a>
  <a href="#doctor" @click="menuOpen=false" class="text-white hover:text-gold transition block">Doctor</a>
  <a href="#tratamientos" @click="menuOpen=false" class="text-white hover:text-gold transition block">Tratamientos</a>
  <a href="#casos" @click="menuOpen=false" class="text-white hover:text-gold transition block">Casos de Éxito</a>
- <a href="#ofertas" @click="menuOpen=false" class="text-white hover:text-gold transition block">Ofertas</a>
  <a href="#productos" @click="menuOpen=false" class="text-white hover:text-gold transition block">Productos</a>
- <a href="#reserva" @click="menuOpen=false" class="text-gold hover:text-gold-light transition block font-semibold">Reservar Valoración</a>
+ <a href="#contacto" @click="menuOpen=false" class="text-white hover:text-gold transition block">Contacto</a>
+ <a href="#reserva" @click="menuOpen=false" class="text-gold hover:text-gold-light transition block font-semibold mt-4">Reservar Valoración</a>
  <div class="mt-8 flex gap-4">
   <a href="https://wa.me/573014521916" class="glass w-12 h-12 rounded-full flex items-center justify-center text-white hover:text-gold transition">
    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.057 5.363 5.42.057 12.057.057c3.21 0 6.23 1.25 8.508 3.51a11.87 11.87 0 013.51 8.508c0 6.637-5.363 12.057-12.057 12.057-1.99 0-3.95-.527-5.666-1.524L.057 24z"/></svg>
@@ -223,28 +210,21 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
   <source src="/videos/video1.mp4" type="video/mp4">
  </video>
  <div class="hero-overlay"></div>
- 
- <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
+ <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-6 text-center">
   <div class="reveal">
    <p class="text-gold text-xs md:text-sm tracking-[0.4em] uppercase mb-6 font-display">Medicina Estética · Cali, Colombia</p>
   </div>
   <h1 class="hero-title display-text text-5xl md:text-7xl lg:text-8xl font-light text-white mb-6 reveal reveal-delay-1">
-   La ciencia de<br>
-   <span class="gold-gradient italic font-serif">rejuvenecer.</span>
+   La ciencia de<br><span class="gold-gradient italic font-serif">rejuvenecer.</span>
   </h1>
   <p class="hero-subtitle text-white/60 text-base md:text-xl max-w-2xl mx-auto mb-10 font-light reveal reveal-delay-2">
    Tecnología de vanguardia, criterio médico y un enfoque personalizado para resaltar tu esencia.
   </p>
   <div class="flex flex-col sm:flex-row gap-4 justify-center reveal reveal-delay-3">
-   <a href="#reserva" class="ripple bg-gold text-deepblack px-8 py-4 text-sm tracking-widest font-semibold rounded-full hover:bg-gold-light transition transform hover:scale-105 shadow-lg shadow-gold/20">
-    SOLICITAR VALORACIÓN
-   </a>
-   <a href="#tratamientos" class="ripple glass text-white px-8 py-4 text-sm tracking-widest rounded-full hover:bg-white/10 transition transform hover:scale-105">
-    EXPLORAR TRATAMIENTOS
-   </a>
+   <a href="#reserva" class="ripple bg-gold text-deepblack px-8 py-4 text-sm tracking-widest font-semibold rounded-full hover:bg-gold-light transition transform hover:scale-105 shadow-lg shadow-gold/20">SOLICITAR VALORACIÓN</a>
+   <a href="#tratamientos" class="ripple glass text-white px-8 py-4 text-sm tracking-widest rounded-full hover:bg-white/10 transition transform hover:scale-105">EXPLORAR TRATAMIENTOS</a>
   </div>
  </div>
-
  <div class="absolute bottom-32 md:bottom-10 left-1/2 -translate-x-1/2 z-10 animate-bounce">
   <div class="w-6 h-10 border-2 border-gold/50 rounded-full flex justify-center pt-2">
    <div class="w-1 h-2 bg-gold rounded-full animate-pulse"></div>
@@ -264,23 +244,20 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 
 <!-- DOCTOR -->
 <section id="doctor" class="relative py-24 md:py-32">
- <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+ <div class="max-w-7xl mx-auto px-4 md:px-6 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
   <div class="reveal relative">
    <div class="absolute -inset-4 bg-gradient-to-br from-gold/20 to-transparent rounded-3xl blur-2xl"></div>
-   <video controls class="relative w-full rounded-2xl shadow-2xl border border-gold/20" poster="/static/01_HIFU_Facial.png">
+   <video controls class="relative w-full rounded-2xl shadow-2xl border border-gold/20 bg-black" poster="/static/01_HIFU_Facial.png">
     <source src="/videos/video1.mp4" type="video/mp4">
+    Tu navegador no soporta video.
    </video>
   </div>
   <div class="reveal reveal-delay-1">
    <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Conoce al especialista</p>
    <h2 class="display-text text-4xl md:text-6xl font-light text-white mb-6">Dr. Stiven<br><span class="gold-gradient italic font-serif">Grijalba</span></h2>
    <div class="w-16 h-0.5 bg-gold mb-8"></div>
-   <p class="text-white/70 text-lg leading-relaxed mb-6 font-light">
-    Especialista en Medicina Estética y Antienvejecimiento. Combina evidencia científica, tecnología de última generación y un criterio artístico al servicio de la armonía natural.
-   </p>
-   <p class="text-white/50 leading-relaxed mb-8 font-light">
-    Cada plan nace de una valoración médica individual: entender la piel, la anatomía y los objetivos antes de proponer cualquier procedimiento.
-   </p>
+   <p class="text-white/70 text-lg leading-relaxed mb-6 font-light">Especialista en Medicina Estética y Antienvejecimiento. Combina evidencia científica, tecnología de última generación y un criterio artístico al servicio de la armonía natural.</p>
+   <p class="text-white/50 leading-relaxed mb-8 font-light">Cada plan nace de una valoración médica individual: entender la piel, la anatomía y los objetivos antes de proponer cualquier procedimiento.</p>
    <div class="glass-gold rounded-2xl p-6 mb-8">
     <p class="text-gold text-xs tracking-widest uppercase mb-3">Filosofía médica</p>
     <p class="text-white/80 italic font-serif text-lg">"Realzar la esencia, no transformar la identidad."</p>
@@ -295,7 +272,7 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 
 <!-- TRATAMIENTOS -->
 <section id="tratamientos" class="relative py-24 md:py-32 bg-gradient-to-b from-transparent via-gold/5 to-transparent">
- <div class="max-w-7xl mx-auto px-6">
+ <div class="max-w-7xl mx-auto px-4 md:px-6">
   <div class="text-center mb-16 reveal">
    <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Catálogo Premium</p>
    <h2 class="display-text text-4xl md:text-6xl font-light text-white">Tratamientos <span class="gold-gradient italic font-serif">exclusivos</span></h2>
@@ -303,8 +280,8 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
   <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
    <template x-for="(t,i) in treatments" :key="t.id">
     <article @click="openTreatment(t.slug)" class="tilt-card glass rounded-2xl overflow-hidden cursor-pointer group reveal" :class="'reveal-delay-'+((i%3)+1)">
-     <div class="relative h-64 overflow-hidden">
-      <img :src="t.image" :alt="t.name" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+     <div class="relative h-64 overflow-hidden bg-deepblack">
+      <img :src="t.image" :alt="t.name" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" @error="$event.target.style.display='none'">
       <div class="absolute inset-0 bg-gradient-to-t from-deepblack via-transparent to-transparent"></div>
       <div class="absolute top-4 left-4 glass rounded-full px-3 py-1">
        <span class="text-gold text-[10px] tracking-widest uppercase" x-text="t.category"></span>
@@ -324,9 +301,9 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
  </div>
 </section>
 
-<!-- CASOS DE ÉXITO - CARRUSEL INTERACTIVO CON LIGHTBOX -->
-<section id="casos" class="relative py-24 md:py-32 overflow-hidden">
- <div class="max-w-7xl mx-auto px-6">
+<!-- CASOS DE ÉXITO - CARRUSEL PROFESIONAL -->
+<section id="casos" class="relative py-24 md:py-32">
+ <div class="max-w-7xl mx-auto px-4 md:px-6">
   <div class="text-center mb-16 reveal">
    <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Resultados Reales</p>
    <h2 class="display-text text-4xl md:text-6xl font-light text-white mb-4">Casos de <span class="gold-gradient italic font-serif">éxito</span></h2>
@@ -334,27 +311,35 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
   </div>
   
   <div class="relative reveal">
-   <div class="carousel flex gap-6 overflow-x-auto pb-8 px-6 -mx-6" x-ref="carousel">
-    <template x-for="(img,idx) in caseImages" :key="idx">
-     <div class="carousel-slide w-[85vw] md:w-[600px] flex-shrink-0">
-      <div @click="openLightbox(idx)" class="relative rounded-2xl overflow-hidden glass-gold p-2 cursor-pointer group">
-       <img :src="img" :alt="'Caso '+(idx+1)" class="w-full h-[400px] md:h-[500px] object-cover rounded-xl group-hover:scale-105 transition duration-500">
-       <div class="absolute inset-0 bg-gradient-to-t from-deepblack/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-center pb-8">
-        <span class="glass px-6 py-3 rounded-full text-gold text-sm tracking-widest">VER IMAGEN COMPLETA</span>
-       </div>
-       <div class="absolute bottom-4 left-4 glass rounded-full px-4 py-2">
-        <span class="text-gold text-xs tracking-widest">CASO <span x-text="idx+1"></span></span>
+   <div class="carousel-container">
+    <div class="carousel-track" :style="'transform: translateX(-' + (currentCase * slideWidth) + '%)'">
+     <template x-for="(img,idx) in caseImages" :key="idx">
+      <div class="carousel-slide">
+       <div @click="openLightbox(idx)" class="relative rounded-2xl overflow-hidden glass-gold p-2 cursor-pointer group h-[400px] md:h-[500px]">
+        <img :src="img" :alt="'Caso '+(idx+1)" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-500" @error="$event.target.style.opacity='0.3'">
+        <div class="absolute inset-0 bg-gradient-to-t from-deepblack/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-center pb-8">
+         <span class="glass px-6 py-3 rounded-full text-gold text-sm tracking-widest">VER IMAGEN COMPLETA</span>
+        </div>
+        <div class="absolute bottom-4 left-4 glass rounded-full px-4 py-2">
+         <span class="text-gold text-xs tracking-widest">CASO <span x-text="idx+1"></span></span>
+        </div>
        </div>
       </div>
-     </div>
-    </template>
+     </template>
+    </div>
    </div>
    
-   <div class="flex justify-center gap-3 mt-8">
-    <button @click="scrollCarousel(-1)" class="glass w-12 h-12 rounded-full flex items-center justify-center text-gold hover:bg-gold hover:text-deepblack transition">
+   <!-- Controles -->
+   <div class="flex items-center justify-center gap-4 mt-8">
+    <button @click="prevCase" class="glass w-12 h-12 rounded-full flex items-center justify-center text-gold hover:bg-gold hover:text-deepblack transition disabled:opacity-30" :disabled="currentCase===0">
      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
     </button>
-    <button @click="scrollCarousel(1)" class="glass w-12 h-12 rounded-full flex items-center justify-center text-gold hover:bg-gold hover:text-deepblack transition">
+    <div class="flex gap-2">
+     <template x-for="(img,idx) in caseImages" :key="idx">
+      <button @click="currentCase=idx" class="h-1.5 rounded-full transition-all" :class="currentCase===idx ? 'w-8 bg-gold' : 'w-1.5 bg-white/20'"></button>
+     </template>
+    </div>
+    <button @click="nextCase" class="glass w-12 h-12 rounded-full flex items-center justify-center text-gold hover:bg-gold hover:text-deepblack transition disabled:opacity-30" :disabled="currentCase>=maxCase">
      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
     </button>
    </div>
@@ -377,76 +362,33 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
  </div>
 </div>
 
-<!-- OFERTAS -->
-<section id="ofertas" class="relative py-24 md:py-32">
- <div class="max-w-7xl mx-auto px-6">
-  <div class="text-center mb-16 reveal">
-   <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Promociones Especiales</p>
-   <h2 class="display-text text-4xl md:text-6xl font-light text-white">Ofertas <span class="gold-gradient italic font-serif">exclusivas</span></h2>
-  </div>
-  <div class="grid md:grid-cols-2 gap-8">
-   <div class="reveal group cursor-pointer">
-    <div class="relative rounded-2xl overflow-hidden glass-gold p-2">
-     <img src="/static/oferta1.jpg" alt="Oferta Láser Nd:YAG" class="w-full h-96 object-cover rounded-xl group-hover:scale-105 transition duration-500">
-     <div class="absolute top-6 right-6 bg-gold text-deepblack px-4 py-2 rounded-full text-xs tracking-widest font-bold">OFERTA</div>
-    </div>
-    <div class="mt-6 text-center">
-     <p class="text-gold text-xs tracking-widest uppercase mb-3">Láser Nd:YAG</p>
-     <a href="#reserva" class="inline-block ripple bg-gold text-deepblack px-8 py-3 text-xs tracking-widest font-semibold rounded-full hover:bg-gold-light transition">AGENDAR AHORA</a>
-    </div>
-   </div>
-   <div class="reveal reveal-delay-1 group cursor-pointer">
-    <div class="relative rounded-2xl overflow-hidden glass-gold p-2">
-     <img src="/static/oferta2.jpg" alt="Oferta HIFU" class="w-full h-96 object-cover rounded-xl group-hover:scale-105 transition duration-500">
-     <div class="absolute top-6 right-6 bg-gold text-deepblack px-4 py-2 rounded-full text-xs tracking-widest font-bold">OFERTA</div>
-    </div>
-    <div class="mt-6 text-center">
-     <p class="text-gold text-xs tracking-widest uppercase mb-3">HIFU Facial</p>
-     <a href="#reserva" class="inline-block ripple bg-gold text-deepblack px-8 py-3 text-xs tracking-widest font-semibold rounded-full hover:bg-gold-light transition">AGENDAR AHORA</a>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
 <!-- PRODUCTOS -->
 <section id="productos" class="relative py-24 md:py-32 bg-gradient-to-b from-transparent via-gold/5 to-transparent">
- <div class="max-w-7xl mx-auto px-6">
+ <div class="max-w-7xl mx-auto px-4 md:px-6">
   <div class="text-center mb-16 reveal">
    <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Cuidado Profesional</p>
    <h2 class="display-text text-4xl md:text-6xl font-light text-white">Productos <span class="gold-gradient italic font-serif">premium</span></h2>
   </div>
   <div class="grid md:grid-cols-2 gap-8">
    <div class="reveal glass rounded-2xl p-6 md:p-8 group hover:border-gold/40 transition">
-    <div class="overflow-hidden rounded-xl mb-6"><img src="/static/producto1.jpg" alt="Radiesse" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500"></div>
+    <div class="overflow-hidden rounded-xl mb-6 bg-deepblack"><img src="/static/producto1.jpg" alt="Radiesse" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" @error="$event.target.style.opacity='0.3'"></div>
     <div class="glass-gold rounded-full px-3 py-1 inline-block mb-4"><span class="text-gold text-[10px] tracking-widest uppercase">Bioestimulador</span></div>
     <h3 class="font-serif text-2xl md:text-3xl text-white mb-3">Radiesse</h3>
     <p class="text-white/60 text-sm mb-6 font-light leading-relaxed">Bioestimulador de colágeno para mejorar firmeza y reducir signos de envejecimiento. Aplicación exclusiva en consultorio.</p>
     <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
-     <div>
-      <p class="text-gold text-3xl font-display font-bold">$1.899.000</p>
-      <p class="text-white/40 text-xs">1 sesión incluida</p>
-     </div>
-     <div class="flex gap-1">
-      <span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span>
-     </div>
+     <div><p class="text-gold text-3xl font-display font-bold">$1.899.000</p><p class="text-white/40 text-xs">1 sesión incluida</p></div>
+     <div class="flex gap-1"><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span></div>
     </div>
     <button @click="addToCart({name:'Radiesse',price:'$1.899.000',image:'/static/producto1.jpg'})" class="ripple w-full bg-gold text-deepblack py-4 text-sm tracking-widest font-semibold rounded-full hover:bg-gold-light transition transform hover:scale-105">AÑADIR AL CARRITO</button>
    </div>
-   
    <div class="reveal reveal-delay-1 glass rounded-2xl p-6 md:p-8 group hover:border-gold/40 transition">
-    <div class="overflow-hidden rounded-xl mb-6"><img src="/static/producto2.jpeg" alt="Masculinización" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500"></div>
+    <div class="overflow-hidden rounded-xl mb-6 bg-deepblack"><img src="/static/producto2.jpeg" alt="Masculinización" class="w-full h-80 object-cover group-hover:scale-105 transition duration-500" @error="$event.target.style.opacity='0.3'"></div>
     <div class="glass-gold rounded-full px-3 py-1 inline-block mb-4"><span class="text-gold text-[10px] tracking-widest uppercase">Paquete Completo</span></div>
     <h3 class="font-serif text-2xl md:text-3xl text-white mb-3">Masculinización Facial</h3>
     <p class="text-white/60 text-sm mb-6 font-light leading-relaxed">Protocolo para definir rasgos masculinos: mentón, mandíbula y pómulos. Incluye valoración, diseño y aplicación con ácido hialurónico de alta densidad.</p>
     <div class="flex items-center justify-between mb-6 pb-6 border-b border-white/10">
-     <div>
-      <p class="text-gold text-3xl font-display font-bold">$1.999.000</p>
-      <p class="text-white/40 text-xs">Paquete completo</p>
-     </div>
-     <div class="flex gap-1">
-      <span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span>
-     </div>
+     <div><p class="text-gold text-3xl font-display font-bold">$1.999.000</p><p class="text-white/40 text-xs">Paquete completo</p></div>
+     <div class="flex gap-1"><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span><span class="text-gold">★</span></div>
     </div>
     <button @click="addToCart({name:'Masculinización Facial',price:'$1.999.000',image:'/static/producto2.jpeg'})" class="ripple w-full bg-gold text-deepblack py-4 text-sm tracking-widest font-semibold rounded-full hover:bg-gold-light transition transform hover:scale-105">AÑADIR AL CARRITO</button>
    </div>
@@ -456,43 +398,22 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 
 <!-- RESERVA -->
 <section id="reserva" class="relative py-24 md:py-32">
- <div class="max-w-4xl mx-auto px-6">
+ <div class="max-w-4xl mx-auto px-4 md:px-6">
   <div class="text-center mb-12 reveal">
    <p class="text-gold text-xs tracking-[0.3em] uppercase mb-4 font-display">Agenda tu cita</p>
    <h2 class="display-text text-4xl md:text-6xl font-light text-white mb-4">Inicia tu <span class="gold-gradient italic font-serif">transformación</span></h2>
    <p class="text-white/50 font-light">Solicita una valoración personalizada con el Dr. Grijalba.</p>
   </div>
-  <form @submit.prevent="submitForm" class="glass rounded-2xl p-8 md:p-12 reveal">
+  <form @submit.prevent="submitForm" class="glass rounded-2xl p-6 md:p-12 reveal">
    <div class="space-y-6">
-    <div>
-     <label class="block text-gold text-xs tracking-widest uppercase mb-2">Nombre completo</label>
-     <input x-model="form.name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition">
-    </div>
+    <div><label class="block text-gold text-xs tracking-widest uppercase mb-2">Nombre completo</label><input x-model="form.name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition"></div>
     <div class="grid md:grid-cols-2 gap-6">
-     <div>
-      <label class="block text-gold text-xs tracking-widest uppercase mb-2">Email</label>
-      <input type="email" x-model="form.email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition">
-     </div>
-     <div>
-      <label class="block text-gold text-xs tracking-widest uppercase mb-2">Teléfono</label>
-      <input x-model="form.phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition">
-     </div>
+     <div><label class="block text-gold text-xs tracking-widest uppercase mb-2">Email</label><input type="email" x-model="form.email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition"></div>
+     <div><label class="block text-gold text-xs tracking-widest uppercase mb-2">Teléfono</label><input x-model="form.phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition"></div>
     </div>
-    <div>
-     <label class="block text-gold text-xs tracking-widest uppercase mb-2">Tratamiento de interés</label>
-     <select x-model="form.treatment_interest" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition">
-      <option class="bg-deepblack">Valoración General</option>
-      <template x-for="t in treatments" :key="t.id"><option class="bg-deepblack" :value="t.name" x-text="t.name"></option></template>
-     </select>
-    </div>
-    <div>
-     <label class="block text-gold text-xs tracking-widest uppercase mb-2">Mensaje</label>
-     <textarea x-model="form.message" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition"></textarea>
-    </div>
-    <label class="flex items-start gap-3 text-xs text-white/50">
-     <input type="checkbox" x-model="form.consent" required class="mt-1 accent-gold">
-     <span>Autorizo el tratamiento de mis datos conforme a la Ley 1581 de 2012 (Colombia).</span>
-    </label>
+    <div><label class="block text-gold text-xs tracking-widest uppercase mb-2">Tratamiento de interés</label><select x-model="form.treatment_interest" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition"><option class="bg-deepblack">Valoración General</option><template x-for="t in treatments" :key="t.id"><option class="bg-deepblack" :value="t.name" x-text="t.name"></option></template></select></div>
+    <div><label class="block text-gold text-xs tracking-widest uppercase mb-2">Mensaje</label><textarea x-model="form.message" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold transition"></textarea></div>
+    <label class="flex items-start gap-3 text-xs text-white/50"><input type="checkbox" x-model="form.consent" required class="mt-1 accent-gold"><span>Autorizo el tratamiento de mis datos conforme a la Ley 1581 de 2012 (Colombia).</span></label>
     <button type="submit" class="ripple w-full bg-gold text-deepblack py-4 text-sm tracking-widest font-semibold rounded-full hover:bg-gold-light transition transform hover:scale-105">ENVIAR SOLICITUD</button>
     <p x-show="msg" x-text="msg" class="text-gold-light text-center text-sm"></p>
    </div>
@@ -501,33 +422,32 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 </section>
 
 <!-- FOOTER -->
-<footer class="relative py-16 border-t border-gold/10">
- <div class="max-w-7xl mx-auto px-6 text-center">
+<footer id="contacto" class="relative py-16 border-t border-gold/10">
+ <div class="max-w-7xl mx-auto px-4 md:px-6 text-center">
   <img src="/static/logo1.jpg" class="h-20 w-20 rounded-full mx-auto mb-6 border-2 border-gold/30" alt="Logo">
   <p class="font-display text-2xl tracking-wider text-white mb-2">STIVEN <span class="text-gold">GRIJALBA</span></p>
   <p class="text-white/40 text-xs tracking-[0.2em] uppercase mb-8">Medicina Estética y Antienvejecimiento</p>
   <div class="flex flex-wrap justify-center gap-6 mb-8 text-sm text-white/60">
-   <a href="https://wa.me/573014521916" class="hover:text-gold transition">WhatsApp</a>
-   <a href="https://instagram.com/dr_ken94" class="hover:text-gold transition">Instagram</a>
-   <a href="#" class="hover:text-gold transition">Facebook</a>
+   <a href="https://wa.me/573014521916" class="hover:text-gold transition">WhatsApp 301 452 1916</a>
+   <a href="https://instagram.com/dr_ken94" class="hover:text-gold transition">@dr_ken94</a>
    <a href="#" class="hover:text-gold transition">Cali, Colombia</a>
   </div>
   <p class="text-white/30 text-xs">© 2026 Stiven Grijalba. Todos los derechos reservados.</p>
  </div>
 </footer>
 
-<!-- WHATSAPP FLOTANTE MEJORADO -->
-<div class="whatsapp-float">
- <div class="whatsapp-tooltip">¿Necesitas ayuda? Escríbenos</div>
- <a href="https://wa.me/573014521916?text=Hola%20Dr.%20Grijalba,%20quiero%20agendar%20una%20valoración" target="_blank" class="whatsapp-btn" aria-label="WhatsApp">
-  <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.057 5.363 5.42.057 12.057.057c3.21 0 6.23 1.25 8.508 3.51a11.87 11.87 0 013.51 8.508c0 6.637-5.363 12.057-12.057 12.057-1.99 0-3.95-.527-5.666-1.524L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.89-4.42 9.89-9.87 0-2.637-1.05-5.103-2.95-6.96a9.847 9.847 0 00-6.98-2.95c-5.45 0-9.89 4.42-9.89 9.87 0 2.22.73 4.33 2.09 6.03l.69 1.1-1.69 4.93 5.02-1.64z"/></svg>
+<!-- WHATSAPP FLOTANTE ELEGANTE -->
+<div class="wa-float">
+ <div class="wa-tooltip">¿Necesitas ayuda? Escríbenos</div>
+ <a href="https://wa.me/573014521916?text=Hola%20Dr.%20Grijalba,%20quiero%20agendar%20una%20valoración" target="_blank" class="wa-btn" aria-label="WhatsApp">
+  <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
  </a>
 </div>
 
 <!-- OVERLAY CARRITO -->
 <div class="cart-overlay" :class="cartOpen ? 'active' : ''" @click="cartOpen=false"></div>
 
-<!-- CARRITO LATERAL PREMIUM -->
+<!-- CARRITO LATERAL -->
 <div class="cart-drawer" :class="cartOpen ? 'active' : ''">
  <div class="sticky top-0 bg-deepblack/95 backdrop-blur-xl border-b border-gold/20 p-6 z-10">
   <div class="flex justify-between items-center">
@@ -538,7 +458,6 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
    <button @click="cartOpen=false" class="w-10 h-10 glass rounded-full flex items-center justify-center text-white hover:text-gold transition">✕</button>
   </div>
  </div>
- 
  <div class="p-6 space-y-4 min-h-[300px]">
   <template x-for="(c,i) in cart" :key="i">
    <div class="cart-item">
@@ -558,7 +477,6 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
    <p class="text-white/30 text-xs mt-2">Explora nuestros tratamientos</p>
   </div>
  </div>
- 
  <div x-show="cart.length" class="sticky bottom-0 bg-deepblack/95 backdrop-blur-xl border-t border-gold/20 p-6">
   <div class="space-y-3 mb-6">
    <div class="flex justify-between text-sm"><span class="text-white/60">Subtotal</span><span class="text-white" x-text="cartTotal"></span></div>
@@ -594,27 +512,36 @@ body{font-family:"Inter",sans-serif;background:#0A0A0A;color:#F8F7F4}
 <script>
 function app(){return{
  scrolled:false,menuOpen:false,modalOpen:false,cartOpen:false,lightboxOpen:false,lightboxIndex:0,
+ currentCase:0,slideWidth:100,
  selected:null,treatments:[],msg:'',
  form:{name:'',email:'',phone:'',treatment_interest:'Valoración General',message:'',consent:false},
  caseImages:['/static/antesydespues1.jpg','/static/antesydespues2.jpg','/static/antesydespues3.jpg','/static/antesydespues4.jpg','/static/antesydespues5.jpg','/static/antesydespues6.jpg'],
  cart:[],
  get cartTotal(){const total=this.cart.reduce((s,c)=>s+parseInt(c.price.replace(/[^0-9]/g,''))||0,0);return '$'+total.toLocaleString('es-CO');},
+ get maxCase(){const w=window.innerWidth;if(w>=1024)return Math.max(0,this.caseImages.length-3);if(w>=768)return Math.max(0,this.caseImages.length-2);return Math.max(0,this.caseImages.length-1);},
  async init(){
-  setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1500);
-  this.treatments=await (await fetch('/api/treatments')).json();
+  setTimeout(()=>document.getElementById('loader').classList.add('hidden'),1200);
+  try{this.treatments=await (await fetch('/api/treatments')).json();}catch(e){console.error(e);}
   const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('visible')),{threshold:.1});
-  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>io.observe(el)),1600);
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>io.observe(el)),1300);
   addEventListener('scroll',()=>{this.scrolled=scrollY>50});
+  addEventListener('resize',()=>{this.updateSlideWidth()});
+  this.updateSlideWidth();
  },
- scrollCarousel(dir){this.$refs.carousel.scrollBy({left:dir*620,behavior:'smooth'})},
- openLightbox(idx){this.lightboxIndex=idx;this.lightboxOpen=true},
+ updateSlideWidth(){const w=window.innerWidth;if(w>=1024)this.slideWidth=33.333;else if(w>=768)this.slideWidth=50;else this.slideWidth=100;},
+ nextCase(){if(this.currentCase<this.maxCase)this.currentCase++;},
+ prevCase(){if(this.currentCase>0)this.currentCase--;},
+ openLightbox(idx){this.lightboxIndex=idx;this.lightboxOpen=true;document.body.style.overflow='hidden';},
+ closeLightbox(){this.lightboxOpen=false;document.body.style.overflow='';},
  nextLightbox(){this.lightboxIndex=(this.lightboxIndex+1)%this.caseImages.length},
  prevLightbox(){this.lightboxIndex=(this.lightboxIndex-1+this.caseImages.length)%this.caseImages.length},
- async openTreatment(slug){this.selected=await (await fetch('/api/treatments/'+slug)).json();this.modalOpen=true},
+ async openTreatment(slug){try{this.selected=await (await fetch('/api/treatments/'+slug)).json();this.modalOpen=true;}catch(e){console.error(e);}},
  addToCart(p){this.cart.push(p);this.cartOpen=true},
  async submitForm(){
-  const r=await(await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(this.form)})).json();
-  this.msg=r.message;this.form={name:'',email:'',phone:'',treatment_interest:'Valoración General',message:'',consent:false};setTimeout(()=>this.msg='',6000);
+  try{
+   const r=await(await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(this.form)})).json();
+   this.msg=r.message;this.form={name:'',email:'',phone:'',treatment_interest:'Valoración General',message:'',consent:false};setTimeout(()=>this.msg='',6000);
+  }catch(e){this.msg='Error al enviar. Intenta de nuevo.';}
  }
 }}
 </script>
